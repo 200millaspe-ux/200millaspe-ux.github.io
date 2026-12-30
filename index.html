@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1003A3">
+<meta name="apple-mobile-web-app-title" content="200 Millas">
+<title>Portal 200 Millas</title>
+<link rel="icon" href="icono.png"><link rel="apple-touch-icon" href="icono.png">
+<style>html,body{margin:0;height:100%;background:#1003A3;overflow:hidden;font:17px Arial,sans-serif;color:#fff}iframe{position:fixed;inset:0;width:100%;height:100%;border:0;opacity:0}iframe.ya{opacity:1}#e{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;text-align:center;padding:24px}#e img{height:170px}</style>
+</head><body>
+<div id="e" role="status"><img src="icono.png" alt="200 Millas"><span id="t">Abriendo el portal…</span></div>
+<script>
+/* Solo muestra el portal con una direccion corta. No contiene datos ni claves. */
+(function () {
+  var PORTAL = 'https://script.google.com/macros/s/AKfycbwDn1xgkfOyzBmNRwc428rRYwq2lYjQQYhSiGhLII1_8pK0K-ANDNMTWGwqjIr7LkvLog/exec', DE = /^https:\/\/[a-z0-9-]+\.googleusercontent\.com$/, K = ['p200', 'm200', 'k200'];
+  var q = new URLSearchParams(location.search), s = ['m', 'k', 'g', 'd'].filter(function (k) { return /^[a-f0-9-]{10,50}$/.test(q.get(k) || ''); }).map(function (k) { return k + '=' + q.get(k); })[0];
+  addEventListener('message', function (ev) {
+    if (!DE.test(ev.origin) || !ev.data) return;
+    if (ev.data.pide200) { var o = {}; K.forEach(function (k) { try { o[k] = localStorage.getItem(k); } catch (x) { } }); ev.source.postMessage({ memo200: o }, ev.origin); }
+    if (K.indexOf(ev.data.pon200) >= 0) { try { ev.data.v ? localStorage.setItem(ev.data.pon200, String(ev.data.v)) : localStorage.removeItem(ev.data.pon200); } catch (x) { } }
+  });
+  var f = document.createElement('iframe'); f.title = 'Portal 200 Millas'; f.setAttribute('credentialless', ''); f.allow = 'geolocation *; clipboard-write *; camera *'; f.referrerPolicy = 'no-referrer';
+  f.onload = function () { f.className = 'ya'; document.getElementById('e').style.display = 'none'; };
+  f.src = PORTAL + (s ? '?' + s : ''); document.body.appendChild(f);
+  setTimeout(function () { if (!f.className) document.getElementById('t').textContent = 'Está tardando más de lo normal. Revisa tu internet y vuelve a abrir la página.'; }, 20000);
+})();
+</script></body></html>
